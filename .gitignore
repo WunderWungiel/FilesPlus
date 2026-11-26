@@ -1,0 +1,31 @@
+# Qt Creator
+*.pro.user*
+
+# qmake / Symbian (sbsv2) generated files
+Makefile*
+bld.inf
+*.mmp
+*.pkg
+*.loc
+*.rss
+*.sis
+*.sisx
+*.mif
+.make.cache
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+*.o
+*.obj
+.qmake.stash
+*_template.pkg
+*_installer.pkg
+FilesPlus_exe.mmp
+FilesPlus_reg.rss
+FilesPlus.rss
+FilesPlus.loc
+
+# Build dirs
+debug/
+release/
+*-build-*/

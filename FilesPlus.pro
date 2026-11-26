@@ -83,9 +83,44 @@ symbian {
 
 # Add file compression library.
 symbian {
-    # Add QuaZip library.
-    INCLUDEPATH += ../quazip-0.5.1/quazip
-    LIBS += -lquazip.lib
+    # Add QuaZip library: compiled into the app from the git submodule
+    # external/quazip (run "git submodule update --init" after cloning),
+    # linked against the system zlib (Open C libz).
+    QUAZIP_DIR = external/quazip/quazip
+    INCLUDEPATH += $$QUAZIP_DIR
+    DEFINES += QUAZIP_STATIC
+    HEADERS += \
+        $$QUAZIP_DIR/crypt.h \
+        $$QUAZIP_DIR/ioapi.h \
+        $$QUAZIP_DIR/JlCompress.h \
+        $$QUAZIP_DIR/quaadler32.h \
+        $$QUAZIP_DIR/quachecksum32.h \
+        $$QUAZIP_DIR/quacrc32.h \
+        $$QUAZIP_DIR/quagzipfile.h \
+        $$QUAZIP_DIR/quaziodevice.h \
+        $$QUAZIP_DIR/quazipdir.h \
+        $$QUAZIP_DIR/quazipfile.h \
+        $$QUAZIP_DIR/quazipfileinfo.h \
+        $$QUAZIP_DIR/quazip_global.h \
+        $$QUAZIP_DIR/quazip.h \
+        $$QUAZIP_DIR/quazipnewinfo.h \
+        $$QUAZIP_DIR/unzip.h \
+        $$QUAZIP_DIR/zip.h
+    SOURCES += \
+        $$QUAZIP_DIR/qioapi.cpp \
+        $$QUAZIP_DIR/JlCompress.cpp \
+        $$QUAZIP_DIR/quaadler32.cpp \
+        $$QUAZIP_DIR/quacrc32.cpp \
+        $$QUAZIP_DIR/quagzipfile.cpp \
+        $$QUAZIP_DIR/quaziodevice.cpp \
+        $$QUAZIP_DIR/quazip.cpp \
+        $$QUAZIP_DIR/quazipdir.cpp \
+        $$QUAZIP_DIR/quazipfile.cpp \
+        $$QUAZIP_DIR/quazipfileinfo.cpp \
+        $$QUAZIP_DIR/quazipnewinfo.cpp \
+        $$QUAZIP_DIR/unzip.c \
+        $$QUAZIP_DIR/zip.c
+    LIBS += -llibz
 
     # Add UnRar library.
 #    DEFINES += SYMBIAN
